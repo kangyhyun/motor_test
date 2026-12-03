@@ -1,0 +1,10 @@
+<library path="lib/libmotor_test">
+    <class
+            name="motor_test/SingleMotorController"
+            type="motor_test::SingleMotorController"
+            base_class_type="controller_interface::ControllerBase">
+        <description>
+            Single motor test controller with dynamic PID.
+        </description>
+    </class>
+</library>

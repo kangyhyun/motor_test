@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="2">
+    <name>motor_test</name>
+    <version>0.1.0</version>
+    <description>Single M3508 motor test package.</description>
+
+    <maintainer email="kang.080016@qq.com">kangyhyun</maintainer>
+    <license>BSD</license>
+
+    <buildtool_depend>catkin</buildtool_depend>
+
+    <depend>roscpp</depend>
+    <depend>controller_interface</depend>
+    <depend>hardware_interface</depend>
+    <depend>control_toolbox</depend>
+    <depend>geometry_msgs</depend>
+    <depend>sensor_msgs</depend>
+    <depend>std_msgs</depend>
+    <depend>dynamic_reconfigure</depend>
+
+    <exec_depend>controller_manager</exec_depend>
+    <exec_depend>joint_state_controller</exec_depend>
+    <exec_depend>effort_controllers</exec_depend>
+    <exec_depend>rm_hw</exec_depend>
+
+    <export>
+        <controller_interface
+                plugin="${prefix}/motor_test_plugins.xml"/>
+    </export>
+</package>

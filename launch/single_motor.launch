@@ -1,0 +1,22 @@
+<launch>
+  <param name="robot_description"
+         textfile="$(find motor_test)/urdf/single_motor.urdf"/>
+
+  <rosparam file="$(find rm_hw)/config/actuator_coefficient.yaml"
+            command="load" ns="rm_hw"/>
+
+  <rosparam file="$(find motor_test)/config/single_motor_hw.yaml"
+            command="load"/>
+
+  <node name="rm_hw" pkg="rm_hw" type="rm_hw"
+        respawn="false" clear_params="true"/>
+  <rosparam file="$(find motor_test)/config/single_motor_controller.yaml"
+            command="load"/>
+
+  <node name="controller_spawner"
+        pkg="controller_manager"
+        type="spawner"
+        output="screen"
+        args="controller/single_motor_controller
+        controller/joint_state_controller"/>
+</launch>

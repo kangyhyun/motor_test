@@ -1,0 +1,10 @@
+controller:
+  single_motor_controller:
+    type: motor_test/SingleMotorController
+    joint: left_front_wheel_joint
+    max_speed: 1.0
+    max_effort: 6.0
+
+  joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50
